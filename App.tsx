@@ -19,6 +19,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import HomeScreen from './screens/HomeScreen';
 import DetailsScreen from './screens/DetailsScreen';
 import ProfileScreen from './screens/ProfileScreen';
+import SetingsScreen from './screens/SetingsScreen';
 
 function App() {
   // screen  = aktualna wartość (która podstrona).
@@ -34,6 +35,9 @@ function App() {
     }
     if (screen === 'profile') {
       return <ProfileScreen onNavigate={setScreen} />;
+    }
+    if (screen === 'settings') {
+      return <SetingsScreen onNavigate={setScreen} />
     }
     // domyślnie pokazujemy ekran startowy
     return <HomeScreen onNavigate={setScreen} />;

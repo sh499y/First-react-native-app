@@ -20,9 +20,20 @@ function HomeScreen({ onNavigate }: Props) {
       <Text style={styles.title}>Ekran startowy 🏠</Text>
 
       {/* Po kliknięciu wywołujemy onNavigate z nazwą docelowego ekranu */}
-      <Button title="Przejdź do Szczegółów" onPress={() => onNavigate('details')} />
+      <Button
+        title="Przejdź do Szczegółów"
+        onPress={() => onNavigate('details')}
+      />
       <View style={styles.spacer} />
-      <Button title="Przejdź do Profilu" onPress={() => onNavigate('profile')} />
+      <Button
+        title="Przejdź do Profilu"
+        onPress={() => onNavigate('profile')}
+      />
+      <View style={styles.spacer} />
+      <Button
+        title="Przejdź do Ustawien"
+        onPress={() => onNavigate('settings')}
+      />
     </View>
   );
 }
