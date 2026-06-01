@@ -5,7 +5,11 @@
  * funkcję "onNavigate" - dzięki niej może powiedzieć aplikacji:
  * "przełącz mnie na inny ekran".
  */
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text, Button } from 'react-native';
+
+//Sytle
+import { globalStyles } from '../styles/global';
+
 
 // "type" opisuje, jakie dane (props) komponent przyjmuje.
 // Tutaj: jedna funkcja onNavigate, która bierze nazwę ekranu (string).
@@ -16,20 +20,20 @@ type Props = {
 // Wyciągamy onNavigate z propsów od razu w nawiasach ({ ... }) - to "destrukturyzacja".
 function HomeScreen({ onNavigate }: Props) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Ekran startowy 🏠</Text>
+    <View style={globalStyles.container}>
+      <Text style={globalStyles.title}>Ekran startowy 🏠</Text>
 
       {/* Po kliknięciu wywołujemy onNavigate z nazwą docelowego ekranu */}
       <Button
         title="Przejdź do Szczegółów"
         onPress={() => onNavigate('details')}
       />
-      <View style={styles.spacer} />
+      <View style={globalStyles.spacer} />
       <Button
         title="Przejdź do Profilu"
         onPress={() => onNavigate('profile')}
       />
-      <View style={styles.spacer} />
+      <View style={globalStyles.spacer} />
       <Button
         title="Przejdź do Ustawien"
         onPress={() => onNavigate('settings')}
@@ -37,11 +41,4 @@ function HomeScreen({ onNavigate }: Props) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 16, color: '#222' },
-  spacer: { height: 8 },
-});
-
 export default HomeScreen;
