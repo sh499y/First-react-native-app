@@ -29,7 +29,9 @@ function HomeScreen({ onNavigate }: Props) {
     <View
       style={[globalStyles.container, { backgroundColor: theme.background }]}
     >
-      <Text style={globalStyles.title}>Ekran startowy 🏠</Text>
+      <Text style={[globalStyles.title, { color: theme.title }]}>
+        Ekran startowy 🏠
+      </Text>
 
       {/* Po kliknięciu wywołujemy onNavigate z nazwą docelowego ekranu */}
       <Button

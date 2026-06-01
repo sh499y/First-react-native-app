@@ -19,11 +19,19 @@ type Props = {
 function SetingsScreen({ onNavigate }: Props) {
   // "Dostrajamy się do stacji" i wyciągamy funkcję zmieniającą motyw.
   const { setThemeName } = useContext(ThemeContext);
+  //Stala theme ktora pozwal na zmiane theme
+  const { theme } = useContext(ThemeContext); // ← „dostrojenie do stacji"
 
   return (
-    <View style={globalStyles.container}>
-      <Text style={globalStyles.title}>Setings ⚙️</Text>
-      <Text style={globalStyles.text}>Wybeirz styl dla calej aplikacji</Text>
+    <View
+      style={[globalStyles.container, { backgroundColor: theme.background }]}
+    >
+      <Text style={[globalStyles.title, { color: theme.title }]}>
+        Setings ⚙️
+      </Text>
+      <Text style={[globalStyles.text, { color: theme.text }]}>
+        Wybeirz styl dla calej aplikacji
+      </Text>
 
       <View style={globalStyles.row}>
         <Button title="Styl 1" onPress={() => setThemeName('light')} />
