@@ -10,4 +10,8 @@ export const globalStyles = StyleSheet.create({
   title: { fontSize: 24, fontWeight: 'bold', color: '#222' },
   text: { fontSize: 16, color: '#555' },
   spacer: { height: 8 },
+  row: {
+    flexDirection: 'row',
+    gap: 8,
+  }
 });

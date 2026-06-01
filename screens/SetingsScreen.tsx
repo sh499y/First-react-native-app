@@ -17,7 +17,13 @@ function SetingsScreen({ onNavigate }: Props) {
   return (
     <View style={globalStyles.container}>
       <Text style={globalStyles.title}>Setings ⚙️</Text>
-      <Text style={globalStyles.text}>Zaraz tu bd ustwaienia.</Text>
+      <Text style={globalStyles.text}>Wybeirz styl dla calej aplikacji</Text>
+
+      <View style={globalStyles.row}>
+        <Button title={'Styl 1'} />
+        <Button title={'Styl 2'} />
+        <Button title={'Styl 3'} />
+      </View>
 
       <Button title="⬅ Wróć do startu" onPress={() => onNavigate('home')} />
     </View>
