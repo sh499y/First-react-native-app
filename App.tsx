@@ -1,45 +1,56 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * Główny komponent aplikacji.
+ *
+ * Jego jedyne zadanie: pamiętać, który ekran jest teraz aktywny,
+ * i wyświetlić odpowiedni komponent. To nasza "ręczna nawigacja".
  *
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// useState to "hook" Reacta - pozwala komponentowi PAMIĘTAĆ jakąś wartość
+// pomiędzy odświeżeniami ekranu. Gdy zmienimy tę wartość, React sam
+// przerysowuje to, co widać.
+import { useState } from 'react';
+import { StyleSheet } from 'react-native';
+// Nowsza, zalecana wersja SafeAreaView - z osobnej biblioteki.
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+// Importujemy nasze trzy ekrany z osobnych plików.
+import HomeScreen from './screens/HomeScreen';
+import DetailsScreen from './screens/DetailsScreen';
+import ProfileScreen from './screens/ProfileScreen';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  // screen  = aktualna wartość (która podstrona).
+  // setScreen = funkcja, którą zmieniamy tę wartość.
+  // 'home'  = wartość początkowa (startujemy na ekranie domowym).
+  const [screen, setScreen] = useState('home');
 
+  // Funkcja pomocnicza: wybiera, który komponent zwrócić,
+  // na podstawie zmiennej "screen".
+  function renderScreen() {
+    if (screen === 'details') {
+      return <DetailsScreen onNavigate={setScreen} />;
+    }
+    if (screen === 'profile') {
+      return <ProfileScreen onNavigate={setScreen} />;
+    }
+    // domyślnie pokazujemy ekran startowy
+    return <HomeScreen onNavigate={setScreen} />;
+  }
+
+  // SafeAreaProvider musi owijać całą aplikację (raz, na samej górze).
+  // SafeAreaView dba, by treść nie chowała się pod "wcięciem" ekranu
+  // (notch, pasek systemowy). renderScreen() wstawia wybrany ekran.
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <SafeAreaView style={styles.root}>{renderScreen()}</SafeAreaView>
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  root: { flex: 1 },
 });
 
 export default App;
