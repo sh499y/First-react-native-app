@@ -6,6 +6,10 @@
  * "przełącz mnie na inny ekran".
  */
 import { View, Text, Button } from 'react-native';
+import { useContext } from 'react';
+
+import { ThemeContext } from '../theme/ThemeContext';
+
 
 //Sytle
 import { globalStyles } from '../styles/global';
@@ -19,8 +23,12 @@ type Props = {
 
 // Wyciągamy onNavigate z propsów od razu w nawiasach ({ ... }) - to "destrukturyzacja".
 function HomeScreen({ onNavigate }: Props) {
+  const { theme } = useContext(ThemeContext); // ← „dostrojenie do stacji"
+
   return (
-    <View style={globalStyles.container}>
+    <View
+      style={[globalStyles.container, { backgroundColor: theme.background }]}
+    >
       <Text style={globalStyles.title}>Ekran startowy 🏠</Text>
 
       {/* Po kliknięciu wywołujemy onNavigate z nazwą docelowego ekranu */}

@@ -14,6 +14,11 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 // Nowsza, zalecana wersja SafeAreaView - z osobnej biblioteki.
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+//Styl z settings
+import { themes } from './styles/themes';
+import { ThemeContext } from './theme/ThemeContext';
+
+
 
 // Importujemy nasze trzy ekrany z osobnych plików.
 import HomeScreen from './screens/HomeScreen';
@@ -26,6 +31,9 @@ function App() {
   // setScreen = funkcja, którą zmieniamy tę wartość.
   // 'home'  = wartość początkowa (startujemy na ekranie domowym).
   const [screen, setScreen] = useState('home');
+
+  const [themeName, setThemeName] = useState<keyof typeof themes>('light');
+  const value = { theme: themes[themeName], setThemeName };
 
   // Funkcja pomocnicza: wybiera, który komponent zwrócić,
   // na podstawie zmiennej "screen".
@@ -47,9 +55,12 @@ function App() {
   // SafeAreaView dba, by treść nie chowała się pod "wcięciem" ekranu
   // (notch, pasek systemowy). renderScreen() wstawia wybrany ekran.
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.root}>{renderScreen()}</SafeAreaView>
-    </SafeAreaProvider>
+    <ThemeContext.Provider value={value}>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.root}>{renderScreen()}</SafeAreaView>
+      </SafeAreaProvider>
+    </ThemeContext.Provider>
+
   );
 }
 
